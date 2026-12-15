@@ -66,9 +66,9 @@ async function pool<T>(items: T[], limit: number, run: (item: T) => Promise<void
 }
 
 async function fansly(path: string, attempt = 0): Promise<any> {
-  const key = process.env.ONLYFANS_API_KEY || '';
-  if (!key) throw new Error('ONLYFANS_API_KEY is not set');
-  const response = await fetch(`https://app.onlyfansapi.com${path}`, { headers: { Authorization: `Bearer ${key}` } });
+  const key = process.env.OOPCRM_API_KEY || '';
+  if (!key) throw new Error('OOPCRM_API_KEY is not set');
+  const response = await fetch(`https://app.oopcrm.com${path}`, { headers: { Authorization: `Bearer ${key}` } });
   if ((response.status === 429 || response.status >= 500) && attempt < 4) {
     await sleep(800 * (attempt + 1));
     return fansly(path, attempt + 1);
@@ -125,7 +125,7 @@ async function periodStarts(accountId: string, sinceMs: number) {
         ? newestEnd < sinceMs || newestStart < sinceMs
         : oldestStart < sinceMs;
       if (done || !body?.data?.hasMore || typeof next !== 'string') break;
-      path = next.replace('https://app.onlyfansapi.com', '').replace('https://api.onlyfansapi.com', '');
+      path = next.replace('https://app.oopcrm.com', '').replace('https://app.onlyfansapi.com', '').replace('https://api.onlyfansapi.com', '');
     }
   }
   return starts;
